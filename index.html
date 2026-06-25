@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hsu Myat Htike's Love Game 💖</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden; text-align: center; position: relative;
+        }
+        .bg-heart {
+            position: absolute; font-size: 25rem; color: rgba(233, 30, 99, 0.05);
+            z-index: 1; animation: beat 1.2s infinite ease-in-out; user-select: none;
+        }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.9); padding: 35px 25px; border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(233, 30, 99, 0.15); backdrop-filter: blur(10px);
+            max-width: 450px; width: 90%; z-index: 10; border: 2px solid #f48fb1;
+        }
+        .emoji-gif { font-size: 4rem; margin-bottom: 10px; }
+        h1 { color: #d81b60; margin-bottom: 15px; font-size: 1.8rem; }
+        p { color: #4f5b66; font-size: 1.05rem; line-height: 1.6; margin-bottom: 25px; }
+        
+        .slider-container { margin: 20px 0; }
+        .slider {
+            -webkit-appearance: none; width: 100%; height: 12px; border-radius: 10px;
+            background: #e0e0e0; outline: none; transition: background 0.3s;
+        }
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none; width: 24px; height: 24px;
+            border-radius: 50%; background: #e91e63; cursor: pointer;
+            box-shadow: 0 2px 8px rgba(233, 30, 99, 0.4);
+        }
+        .score-text { font-size: 1.5rem; font-weight: bold; color: #e91e63; margin-top: 10px; }
+        
+        .btn-group { display: flex; justify-content: center; min-height: 60px; align-items: center; margin-top: 15px; }
+        button { padding: 12px 35px; font-size: 1.1rem; border: none; border-radius: 25px; cursor: pointer; font-weight: bold; transition: all 0.2s ease; display: none; }
+        #yesBtn { background-color: #e91e63; color: white; box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4); animation: pulse 1.2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        
+        .heart { position: absolute; font-size: 24px; color: #e91e63; animation: float 3s linear infinite; opacity: 0; bottom: -10px; z-index: 5; }
+        @keyframes float { 
+            0% { transform: translateY(0) scale(0) rotate(0deg); opacity: 0; } 
+            50% { opacity: 0.9; } 
+            100% { transform: translateY(-100vh) scale(1.3) rotate(360deg); opacity: 0; } 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-heart">❤️</div>
+
+    <div class="container" id="mainBox">
+        <div class="emoji-gif" id="emojiBox">🥺</div>
+        <h1 id="titleHead">How Much Do You Love Me?</h1>
+        <p id="text"></p>
+        
+        <div class="slider-container" id="sliderBox">
+            <input type="range" min="0" max="100" value="50" class="slider" id="loveSlider" oninput="updateLoveGame(this.value)">
+            <div class="score-text" id="scoreDisplay">50%</div>
+        </div>
+
+        <div class="btn-group">
+            <button id="yesBtn" onclick="sayYes()">ချစ်တယ်ကိုကို 🥰❤️</button>
+        </div>
+    </div>
+
+    <script>
+        function updateLoveGame(val) {
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const emojiBox = document.getElementById('emojiBox');
+            const text = document.getElementById('text');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            scoreDisplay.innerText = val + "%";
+            
+            // ခလုတ်ကို ၈၀ ရာခိုင်နှုန်းကျော်မှ ပြပါမယ်
+            if(val <= 80) {
+                yesBtn.style.display = 'none';
+            } else {
+                yesBtn.style.display = 'block';
+            }
+
+            // 10% စီအလိုက် စာသားပြောင်းလဲခြင်း
+            if (val == 0) {
+                emojiBox.innerHTML = "😭💔";
+                text.innerHTML = "ဟင်... <b>0%</b> တဲ့လား... ကိုကို့ကို လုံးဝမချစ်တော့ဘူးပေါ့... ဝမ်းနည်းလိုက်တာ ကလေးရယ်... 😭😭";
+            } else if (val > 0 && val <= 10) {
+                emojiBox.innerHTML = "🥺";
+                text.innerHTML = "<b>" + val + "%</b> ပဲလားဟင်... ကိုကို ဘာမှားခဲ့လို့လဲ ကလေးရဲ့... စိတ်မကောင်းလိုက်တာ... 😢";
+            } else if (val > 10 && val <= 20) {
+                emojiBox.innerHTML = "☹️";
+                text.innerHTML = "<b>" + val + "%</b> ဆိုတော့ နည်းနည်းလေးပဲ ချစ်တာပေါ့... ကိုကို့မှာတော့ တစ်ကမ္ဘာလုံးစာ ချစ်နေရတာကို... ဖွဖွလေး စိတ်ကောက်ချင်ပြီ... 😞";
+            } else if (val > 20 && val <= 30) {
+                emojiBox.innerHTML = "🙁";
+                text.innerHTML = "<b>" + val + "%</b> တောင် ရှိနေတာပဲ... ဒါပေမဲ့ ကိုကို့အတွက်တော့ မပြည့်သေးဘူးနော်... ပိုချစ်ပေးပါဦး ကလေးလေးရဲ့... ့";
+            } else if (val > 30 && val <= 40) {
+                emojiBox.innerHTML = "🙄";
+                text.innerHTML = "<b>" + val + "%</b> ဆိုတော့ အတော်အသင့်ပေါ့... ဒါပေမဲ့ ဒီထက်မက ပိုချစ်လာအောင် ကိုကို ကြိုးစားရဦးမယ် ထင်တယ်... 😉";
+            } else if (val > 40 && val <= 50) {
+                emojiBox.innerHTML = "😐";
+                text.innerHTML = "<b>" + val + "%</b>... တစ်ဝက်ပဲ ချစ်တာပေါ့လေ... ဟွန့်... ကျန်တဲ့တစ်ဝက်ကိုပါ အပိုင်ရအောင် ယူရမယ်... 😜";
+            } else if (val > 50 && val <= 60) {
+                emojiBox.innerHTML = "😏";
+                text.innerHTML = "<b>" + val + "%</b> ရောက်လာပြီဆိုတော့ အခြေအနေ မဆိုးတော့ဘူးပဲ... ဒါပေမဲ့ နည်းနည်းလေး ထပ်တိုးပေးပါဦး ကလေးလေးရဲ့... 😘";
+            } else if (val > 60 && val <= 70) {
+                emojiBox.innerHTML = "🙂";
+                text.innerHTML = "ဝါး... <b>" + val + "%</b> တောင် ချစ်တာလား... ရင်ထဲမှာ နွေးထွေးသွားတာပဲ... ကလေးလေးက တကယ် အချစ်တော်လေး... 🥰";
+            } else if (val > 70 && val <= 80) {
+                emojiBox.innerHTML = "😊";
+                text.innerHTML = "<b>" + val + "%</b> ဆိုတော့ တော်တော်လေး ချစ်နေပြီပဲ... ကိုကို့ကို အရမ်းဂရုစိုက်တဲ့ ကလေးလေး... အရမ်းချစ်ဖို့ကောင်းတယ်... 🌸";
+            } else if (val > 80 && val <= 90) {
+                emojiBox.innerHTML = "🥰";
+                text.innerHTML = "အိုးးး <b>" + val + "%</b> တောင် ချစ်တာလား! ကိုကို အရမ်းပျော်တာပဲ... အောက်က ခလုတ်လေး နှိပ်လို့ရပြီနော် ကလေးလေး... 👇✨";
+            } else if (val > 90 && val <= 100) {
+                emojiBox.innerHTML = "💖 ✨";
+                text.innerHTML = "ဝါးးးးး <b>" + val + "%</b> ပြည့်သွားပြီ! ကမ္ဘာမှာ ကိုကို့ကို အချစ်ဆုံး ကလေးလေးပေါ့... အောက်က ခလုတ်လေး အမြန်နှိပ်လိုက်တော့နော်... 👇💋";
+            }
+        }
+
+        function sayYes() {
+            document.getElementById('emojiBox').innerHTML = "💋 🥰 ✨";
+            document.getElementById('titleHead').innerHTML = "Yeayyy!! ကိုကိုလည်း အရမ်းချစ်တယ် 🎉";
+            document.getElementById('text').innerHTML = "<b>ကလေးလေး Hsu</b> ဆီက 'ချစ်တယ်ကိုကို' ဆိုတဲ့ စကားလေး ကြားရတာ ကိုကို့အတွက်တော့ ကမ္ဘာမှာ အပျော်ဆုံးပဲ... 🙈❤️ <br><br> ကိုကို့ရဲ့ အသည်းကျော် ကလေးလေး ဖြစ်ပေးလို့ ကျေးဇူးအများကြီးတင်ပါတယ်နော်။ **ဒီလို ချစ်ဖို့ကောင်းတဲ့ ကလေးလေးရဲ့ ကိုကို ဖြစ်ရတာ တကယ်ကို အရမ်းပျော်ပြီး စိတ်ချမ်းသာရပါတယ်ဗျာ။** 🐻✨ <br><br> ကိုကို့ရဲ့ အသက်ထက်ချစ်ရတဲ့ ကလေးလေးအတွက်... <br><br> <span style='font-size: 1.5rem; color: #e91e63; font-weight: bold;'>အာဘွား မွှမွှ... 💋😘</span> <br><br> နောက်ခါကျရင် ကလေးလေးကို ဘယ်တော့မှ စိတ်မကောက်စေဘဲ ကလေးလေး စိတ်တိုင်းကျ မျက်တောင်မခတ်တမ်း ယုယုယယနဲ့ ပိုပြီး အလိုလိုက်ချစ်ပေးတော့မှာနော်။ 🥺💞 <br><br> <b>I Love You So Much, My Baby! 💖</b>";
+            document.getElementById('sliderBox').style.display = 'none';
+            document.getElementById('yesBtn').style.display = 'none';
+            setInterval(createHeart, 120);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div'); heart.classList.add('heart');
+            const heartTypes = ['❤️', '💖', '💝', '💕', '🌸', '💋'];
+            heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            heart.style.left = (Math.random() * 95) + 'vw'; 
+            heart.style.animationDuration = Math.random() * 2 + 1.5 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 3500);
+        }
+        
+        // စဖွင့်ဖွင့်ချင်း Default အနေနဲ့ 50% မှာ စတင်ပါမယ်
+        updateLoveGame(50);
+    </script>
+</body>
+</html>
